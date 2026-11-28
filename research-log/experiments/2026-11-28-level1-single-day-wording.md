@@ -47,3 +47,149 @@ The following compact snapshot preserves every reported action's fields, Markdow
 | 08 | 8 | get_conversions | 01–01 | no | wrong_arguments |
 
 Task-04 sample 5 has correct action fields inside a Markdown fence. Its strict reward remains zero. All eight task-08 samples use the wrong start date, including the one with a fence. Next question: does within-prompt variation recur across more seeds and balanced dates, platforms and metrics under the same verifier?
+
+## Three-seed follow-up at temperature 0.7
+
+VERIFIED from the supplied terminal transcript. Original prompts, scorer and decoding settings from the previous probe; one loaded QwenAgent, reset MLX RNG to 1, 2, then 3 before each pair of eight-sample groups, task-04 then task-08. No training. Source SHA and runtime versions for this run were not reported. Native local output filename and run timestamps were not supplied.
+
+| Seed | task-04 | task-08 |
+| --- | ---: | ---: |
+| 1 | 2/8 | 1/8 |
+| 2 | 2/8 | 3/8 |
+| 3 | 1/8 | 3/8 |
+
+Totals 5/24 and 7/24, respectively. All six groups have mixed strict rewards. Across 48 draws: 12 successes, 25 wrong_arguments, 10 invalid_json, 1 wrong_tool. The seed-0 result for task-08 remains 0/8. This follow-up establishes repeated mixed rewards for these two original training prompts under this sampling configuration. It does not establish a relative difficulty ranking or predict training gains.
+
+Supplied attachment SHA-256: `19da0b18a220ade23b22eab487eaa4d4dc44e6061fec9fc9da437ced785f744e`. Terminal output excerpt follows.
+
+~~~text
+seed=1 task-04: Get spend for meta from 2025-01-02 through 2025-01-02.
+
+  1: wrong_arguments | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-01"\n  }\n}'
+
+  2: wrong_arguments | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-01"\n  }\n}'
+
+  3: wrong_arguments | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-01"\n  }\n}'
+
+  4: wrong_arguments | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  5: invalid_json | '\`\`\`json\n{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}\n\`\`\`'
+
+  6: success | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  7: success | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  8: wrong_arguments | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-01"\n  }\n}'
+
+  Passed: 2/8
+
+
+
+seed=1 task-08: Get conversions for meta from 2025-01-02 through 2025-01-02.
+
+  1: wrong_arguments | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  2: success | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  3: invalid_json | '\`\`\`json\n{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}\n\`\`\`'
+
+  4: wrong_arguments | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  5: wrong_arguments | '{"tool": "get_conversions", "arguments": {"platform": "meta", "start_date": "2025-01-01", "end_date": "2025-01-02"}}'
+
+  6: wrong_arguments | '{"tool": "get_conversions", "arguments": {"platform": "meta", "start_date": "2025-01-01", "end_date": "2025-01-02"}}'
+
+  7: invalid_json | '\`\`\`json\n{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}\n\`\`\`'
+
+  8: wrong_arguments | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  Passed: 1/8
+
+
+
+seed=2 task-04: Get spend for meta from 2025-01-02 through 2025-01-02.
+
+  1: success | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  2: invalid_json | '\`\`\`json\n{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-01"\n  }\n}\n\`\`\`'
+
+  3: wrong_arguments | '{"tool": "get_ad_spend", "arguments": {"platform": "meta", "start_date": "2025-01-01", "end_date": "2025-01-02"}}'
+
+  4: wrong_arguments | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  5: invalid_json | '\`\`\`json\n{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}\n\`\`\`'
+
+  6: success | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  7: wrong_tool | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  8: wrong_arguments | '{"tool": "get_ad_spend", "arguments": {"platform": "meta", "start_date": "2025-01-01", "end_date": "2025-01-01"}}'
+
+  Passed: 2/8
+
+
+
+seed=2 task-08: Get conversions for meta from 2025-01-02 through 2025-01-02.
+
+  1: success | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  2: wrong_arguments | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-01"\n  }\n}'
+
+  3: invalid_json | '\`\`\`json\n{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}\n\`\`\`'
+
+  4: wrong_arguments | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  5: wrong_arguments | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "google",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  6: wrong_arguments | '{"tool": "get_conversions", "arguments": {"platform": "meta", "start_date": "2025-01-01", "end_date": "2025-01-02"}}'
+
+  7: success | '{"tool": "get_conversions", "arguments": {"platform": "meta", "start_date": "2025-01-02", "end_date": "2025-01-02"}}'
+
+  8: success | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  Passed: 3/8
+
+
+
+seed=3 task-04: Get spend for meta from 2025-01-02 through 2025-01-02.
+
+  1: wrong_arguments | '{"tool": "get_ad_spend", "arguments": {"platform": "meta", "start_date": "2025-01-01", "end_date": "2025-01-02"}}'
+
+  2: success | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  3: invalid_json | '\`\`\`json\n{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}\n\`\`\`'
+
+  4: invalid_json | '\`\`\`json\n{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}\n\`\`\`'
+
+  5: wrong_arguments | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  6: invalid_json | '\`\`\`json\n{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}\n\`\`\`'
+
+  7: wrong_arguments | '{\n  "tool": "get_ad_spend",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-01"\n  }\n}'
+
+  8: wrong_arguments | '{"tool": "get_ad_spend", "arguments": {"platform": "meta", "start_date": "2025-01-01", "end_date": "2025-01-01"}}'
+
+  Passed: 1/8
+
+
+
+seed=3 task-08: Get conversions for meta from 2025-01-02 through 2025-01-02.
+
+  1: wrong_arguments | '{"tool": "get_conversions", "arguments": {"platform": "meta", "start_date": "2025-01-01", "end_date": "2025-01-02"}}'
+
+  2: wrong_arguments | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  3: success | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  4: wrong_arguments | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  5: success | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  6: wrong_arguments | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-01"\n  }\n}'
+
+  7: success | '{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-02",\n    "end_date": "2025-01-02"\n  }\n}'
+
+  8: invalid_json | '\`\`\`json\n{\n  "tool": "get_conversions",\n  "arguments": {\n    "platform": "meta",\n    "start_date": "2025-01-01",\n    "end_date": "2025-01-01"\n  }\n}\n\`\`\`'
+
+  Passed: 3/8
+~~~
