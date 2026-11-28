@@ -7,7 +7,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 from .capability_v11 import ROOT,DATASET,v1,schemas,contract_preflight
 from .capability_v12 import rollout
-from .qwen_agent import QwenAgent,MLXBackend,GenerationParameters
+from ...qwen_agent import QwenAgent,MLXBackend,GenerationParameters
 
 RULE = ("Before calling a tool, determine whether the information already provided is "
         "sufficient to answer the user's question. If the information is sufficient, "

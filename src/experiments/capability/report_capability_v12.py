@@ -6,7 +6,7 @@ from datetime import date
 from .capability_v12 import BASE
 from .capability_v11 import ROOT,DATASET,v1
 from .report_capability_v11 import diagnostics,parsed
-from .verifier import _object,_invalid_constant
+from ...verifier import _object,_invalid_constant
 
 
 def json_valid(raw):

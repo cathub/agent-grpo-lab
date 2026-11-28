@@ -1,6 +1,6 @@
 import json
 import unittest
-from src.capability_v11 import configuration, contract_preflight, DATASET, schemas
+from src.experiments.capability.capability_v11 import configuration, contract_preflight, DATASET, schemas
 
 
 class ContractTests(unittest.TestCase):

@@ -1,12 +1,12 @@
 import json
 import unittest
-from src.capability_v12 import configuration,messages
-from src.capability_v11 import DATASET,ROOT,v1,schemas,contract_preflight
+from src.experiments.capability.capability_v12 import configuration,messages
+from src.experiments.capability.capability_v11 import DATASET,ROOT,v1,schemas,contract_preflight
 
 
 class ProtocolTests(unittest.TestCase):
     def test_protocol_diagnostics_do_not_replace_rewards(self):
-        from src.report_capability_v12 import json_valid,protocol_valid
+        from src.experiments.capability.report_capability_v12 import json_valid,protocol_valid
         self.assertTrue(json_valid('null'))
         self.assertFalse(protocol_valid('null'))
         self.assertFalse(json_valid('{"x":1,"x":2}'))

@@ -20,8 +20,8 @@ unfixed; this is not Benchmark v2.
 
 ```sh
 .venv/bin/python -m unittest discover -q
-.venv/bin/python -m src.capability_v11 --output capability-runs/v1.1-contract
-.venv/bin/python -m src.report_capability_v11
+.venv/bin/python -m src.experiments.capability.capability_v11 --output capability-runs/v1.1-contract
+.venv/bin/python -m src.experiments.capability.report_capability_v11
 ```
 
 Output directories refuse overwrite. Preflight must pass before the 640-rollout

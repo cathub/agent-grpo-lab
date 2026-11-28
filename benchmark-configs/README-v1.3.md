@@ -18,8 +18,8 @@ or a claim about hypothetical tasks outside this dataset.
 
 ```sh
 .venv/bin/python -m unittest discover -q
-.venv/bin/python -m src.capability_v13 --output capability-runs/v1.3-decision
-.venv/bin/python -m src.report_capability_v13
+.venv/bin/python -m src.experiments.capability.capability_v13 --output capability-runs/v1.3-decision
+.venv/bin/python -m src.experiments.capability.report_capability_v13
 ```
 
 The runner pins the v1.2 checkpoint revision and runtime versions. Pilot is

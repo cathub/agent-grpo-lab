@@ -6,13 +6,13 @@ import platform
 from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
-from .environment import Environment
-from .qwen_agent import GenerationParameters, QwenAgent
+from ...environment import Environment
+from ...qwen_agent import GenerationParameters, QwenAgent
 from .qwen_diagnostic_probe import DiagnosticBackend
-from .qwen_episodes import QwenEpisodeSampler, episode_instructions
+from ...qwen_episodes import QwenEpisodeSampler, episode_instructions
 from .qwen_fewshot_experiment import EXAMPLE
 from .qwen_prompt_comparison import SystemPromptBackend
-from .scenarios import build_suite
+from ...scenarios import build_suite
 
 RULE = ("When all information required by the user's question has been retrieved, "
         "submit a final_answer JSON object containing the answer. Do not call another "

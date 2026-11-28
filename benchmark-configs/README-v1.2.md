@@ -22,8 +22,8 @@ wording; this is a prompt intervention, not an estimate of a unique cause.
 
 ```sh
 .venv/bin/python -m unittest discover -q
-.venv/bin/python -m src.capability_v12 --output capability-runs/v1.2-protocol
-.venv/bin/python -m src.report_capability_v12
+.venv/bin/python -m src.experiments.capability.capability_v12 --output capability-runs/v1.2-protocol
+.venv/bin/python -m src.experiments.capability.report_capability_v12
 ```
 
 The runner first performs a paired pilot on the first training task per category,

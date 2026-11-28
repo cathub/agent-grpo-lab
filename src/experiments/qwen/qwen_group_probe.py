@@ -1,13 +1,13 @@
 """Stochastic reward-variation probe; no training or process rewards."""
 import json
 from pathlib import Path
-from .episode_evaluation import evaluate_episodes
-from .evaluation import EvaluationMetadata, write_evaluation
-from .qwen_agent import GenerationParameters, QwenAgent
-from .qwen_episodes import QwenEpisodeSampler, episode_instructions
+from ...episode_evaluation import evaluate_episodes
+from ...evaluation import EvaluationMetadata, write_evaluation
+from ...qwen_agent import GenerationParameters, QwenAgent
+from ...qwen_episodes import QwenEpisodeSampler, episode_instructions
 from .qwen_fewshot_experiment import EXAMPLE
 from .qwen_prompt_comparison import SystemPromptBackend
-from .scenarios import build_suite
+from ...scenarios import build_suite
 
 
 def main():

@@ -7,7 +7,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 from .capability_v11 import ROOT, DATASET, v1, contract_preflight, schemas
-from .qwen_agent import GenerationParameters, QwenAgent, MLXBackend
+from ...qwen_agent import GenerationParameters, QwenAgent, MLXBackend
 
 BASE = ROOT/'research-log/evidence/capability-v1.1'
 INSTRUCTIONS = (

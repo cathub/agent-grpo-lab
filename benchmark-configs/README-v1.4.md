@@ -12,8 +12,8 @@ The original pinned MLX Qwen2.5-0.5B 4-bit checkpoint and installed versions are
 
 ```sh
 .venv/bin/python -m unittest discover -s tests -q
-.venv/bin/python -m src.capability_v14 --output capability-runs/v1.4-finalization
-.venv/bin/python -m src.report_capability_v14 --output capability-runs/v1.4-finalization
+.venv/bin/python -m src.experiments.capability.capability_v14 --output capability-runs/v1.4-finalization
+.venv/bin/python -m src.experiments.capability.report_capability_v14 --output capability-runs/v1.4-finalization
 ```
 
 Inference refuses an existing output directory. Read-only reporting can be rerun without inference. The original full benchmark and all earlier results remain unchanged.

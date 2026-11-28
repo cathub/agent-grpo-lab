@@ -2,8 +2,8 @@ import itertools
 import json
 import re
 import unittest
-from src.capability_v13 import configuration,RULE
-from src.capability_v11 import ROOT,DATASET,v1,schemas
+from src.experiments.capability.capability_v13 import configuration,RULE
+from src.experiments.capability.capability_v11 import ROOT,DATASET,v1,schemas
 
 
 class DecisionRuleTests(unittest.TestCase):

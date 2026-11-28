@@ -1,7 +1,7 @@
 import json
 import unittest
-from src.capability_v14 import generate,restore,semantic_value,DEMO
-from src.capability_v11 import ROOT
+from src.experiments.capability.capability_v14 import generate,restore,semantic_value,DEMO
+from src.experiments.capability.capability_v11 import ROOT
 
 
 class FinalizationTests(unittest.TestCase):
@@ -42,7 +42,7 @@ class FinalizationTests(unittest.TestCase):
 
 class DiagnosticReportingTests(unittest.TestCase):
     def test_semantics_and_types_are_distinct(self):
-        from src.report_capability_v14 import candidate_type
+        from src.experiments.capability.report_capability_v14 import candidate_type
         self.assertTrue(semantic_value({'final_answer':'137'},137))
         self.assertFalse(candidate_type({'final_answer':'137'},137))
         self.assertTrue(candidate_type({'id':1,'result':137},137))
@@ -51,8 +51,8 @@ class DiagnosticReportingTests(unittest.TestCase):
         self.assertTrue(candidate_type({'final_answer':137},137.375))
 
     def test_no_json_repair_in_diagnostics(self):
-        from src.report_capability_v11 import parsed
-        from src.report_capability_v12 import json_valid
+        from src.experiments.capability.report_capability_v11 import parsed
+        from src.experiments.capability.report_capability_v12 import json_valid
         for raw in ('Assistant final action: {"final_answer":137}',
                     '```json\n{"final_answer":137}\n```',
                     '{"final_answer":137,"final_answer":138}'):

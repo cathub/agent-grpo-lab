@@ -1,6 +1,6 @@
 import json
 import unittest
-from src.qwen_description_experiment import enhanced_prompt
+from src.experiments.qwen.qwen_description_experiment import enhanced_prompt
 from src.qwen_episodes import episode_instructions
 
 

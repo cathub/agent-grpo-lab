@@ -9,7 +9,7 @@ from datetime import date,timedelta,datetime,timezone
 from pathlib import Path
 from .capability_v11 import ROOT,DATASET,v1
 from .capability_v12 import messages,rollout
-from .qwen_agent import QwenAgent,MLXBackend,GenerationParameters
+from ...qwen_agent import QwenAgent,MLXBackend,GenerationParameters
 from .report_capability_v11 import parsed
 
 FAMILIES=('integer','float','comparison','native_fields','distractors','sum')

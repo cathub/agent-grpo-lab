@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from .capability_v11 import BEFORE, DATASET, ROOT, v1
-from .verifier import _object, _invalid_constant
+from ...verifier import _object, _invalid_constant
 
 
 def parsed(raw):

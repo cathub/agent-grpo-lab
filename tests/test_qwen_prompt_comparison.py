@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
 from src.environment import Turn
-from src.qwen_prompt_comparison import SystemPromptBackend, first_tool_executed
+from src.experiments.qwen.qwen_prompt_comparison import SystemPromptBackend, first_tool_executed
 
 
 class ComparisonTests(unittest.TestCase):

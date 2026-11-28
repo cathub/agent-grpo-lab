@@ -1,5 +1,5 @@
 import unittest
-from src.capability_uncertainty import clopper_pearson,paired_task_bootstrap
+from src.experiments.capability.capability_uncertainty import clopper_pearson,paired_task_bootstrap
 
 
 class UncertaintyTests(unittest.TestCase):

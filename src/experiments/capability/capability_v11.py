@@ -10,9 +10,9 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .qwen_agent import QwenAgent, GenerationParameters
+from ...qwen_agent import QwenAgent, GenerationParameters
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 EVIDENCE = ROOT / 'research-log/evidence'
 SOURCE = EVIDENCE / 'source-snapshot/capability_benchmark.py'
 spec = importlib.util.spec_from_file_location('src._frozen_capability_v1', SOURCE)

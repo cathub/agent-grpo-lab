@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 
-from .qwen_agent import QwenAgent
-from .qwen_episodes import episode_instructions, run
+from ...qwen_agent import QwenAgent
+from ...qwen_episodes import episode_instructions, run
 
 RULE = ("If you don't have the required data, you must call the appropriate tool before "
         "giving final_answer. Do not fabricate numbers, observation IDs, or claims. "

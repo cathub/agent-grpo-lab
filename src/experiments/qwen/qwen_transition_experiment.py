@@ -3,14 +3,14 @@ import json
 from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
-from .qwen_agent import GenerationParameters, QwenAgent
+from ...qwen_agent import GenerationParameters, QwenAgent
 from .qwen_diagnostic_probe import DiagnosticBackend
-from .qwen_episodes import QwenEpisodeSampler, episode_instructions
+from ...qwen_episodes import QwenEpisodeSampler, episode_instructions
 from .qwen_fewshot_experiment import EXAMPLE
 from .qwen_finalization_experiment import restore
 from .qwen_prompt_comparison import SystemPromptBackend
-from .scenarios import build_suite
-from .verifier import _object, _invalid_constant
+from ...scenarios import build_suite
+from ...verifier import _object, _invalid_constant
 
 DEMONSTRATION = (
     ' Synthetic example of the action protocol: '

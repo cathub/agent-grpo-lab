@@ -1,8 +1,8 @@
 """Description-only A/B experiment, preserving the baseline prompt builder."""
 import json
 from pathlib import Path
-from .qwen_agent import QwenAgent
-from .qwen_episodes import episode_instructions, run
+from ...qwen_agent import QwenAgent
+from ...qwen_episodes import episode_instructions, run
 from .qwen_prompt_comparison import SystemPromptBackend
 
 
